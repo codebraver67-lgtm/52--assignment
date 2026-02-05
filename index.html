@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>assignment52</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>title here</h1>
+    <form id="form">
+        <input id="input" type="text" placeholder="notes..">
+        <button id="save" type="submit">save</button>
+    </form>
+    <div id="notes" >
+
+    </div>
+
+<script>
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const notes = document.getElementById("notes");
+
+    const memo = JSON.parse(localStorage.getItem("list") || "[]");
+    
+    memo.forEach(text => {
+        const div = document.createElement("div");
+        div.textContent = text;
+        notes.appendChild(div);
+        div.classList.add("div");
+
+        const delet = document.createElement("button");
+        delet.textContent="delete";
+        delet.classList.add("delet");
+        div.appendChild(delet);
+
+        delet.addEventListener("click",(e)=> {
+            const digit = memo.indexOf(text); //to check wich position in the array in the local storage(memo)
+            if (digit > -1) { // it must be >-1 to be existed the arrey starts [0,1,2..]
+                memo.splice(digit, 1); //this should delete only 1 element 
+                localStorage.setItem("list", JSON.stringify(memo)); //save changes 
+            };// i wrote these notes to rememver the function of each line
+            div.remove();
+        });
+    });
+
+    form.addEventListener("submit",(e)=> {
+        e.preventDefault();
+
+    if (input.value.trim() === "") {
+        alert("what is your note?");
+        return;
+    };
+        
+    const div = document.createElement("div");
+    div.textContent = input.value;
+    notes.appendChild(div);
+    div.classList.add("div");
+    
+    const delet = document.createElement("button");
+    delet.textContent="delete";
+    delet.classList.add("delet");
+    div.appendChild(delet);
+
+    delet.addEventListener("click",function(){
+        const digit = memo.indexOf(div.firstChild.textContent); //findes the index of the div in the local storage 
+        if (digit > -1) { 
+            memo.splice(digit, 1); 
+            localStorage.setItem("list", JSON.stringify(memo));
+        };
+        div.remove();
+    });  
+
+    memo.push(input.value);
+    localStorage.setItem("list",JSON.stringify(memo));
+
+    input.value="";
+    });
+</script>
+</body>
+</html>
